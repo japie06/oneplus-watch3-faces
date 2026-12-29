@@ -159,6 +159,7 @@ class Watch:
         """What the installer needs on the watch for one face."""
         original = self.original()
         files = {p.relative_to(chip_folder).as_posix(): p.read_bytes() for p in sorted(chip_folder.rglob("*")) if p.is_file()}
+        files.pop("setting.bin", None)  # in a backup; the installer makes it from the original
         files["aod/setting.bin"] = original[:TYPE] + bytes([SCRIPT]) + original[TYPE + 1:]
         files.update(extra or {})
         result, lines = {"original.bin": original, "replaceable.txt": "\n".join(sorted(self.replaceable())).encode()}, []
@@ -189,6 +190,25 @@ class Watch:
         lines = "".join(f"{d}\t{p}\t-\n" for p, d in last.items() if p not in first)
         package = {"original.bin": original, "replaceable.txt": "\n".join(made).encode(), "files.txt": lines.encode()}
         return self.expect(self.chip("restore-remove" if remove else "restore", package), "restore")
+
+    def find_backup(self, name):
+        """first = how the watch was before this tool changed anything."""
+        found = self.backups()
+        if not found:
+            raise ToolError("There is no backup of this watch yet.")
+        chosen = {"first": found[0], "last": found[-1]}.get(name) or next((b for b in found if b.name == name), None)
+        if not chosen:
+            raise ToolError(f"No backup {name}. There are: first, last, {', '.join(b.name for b in found)}")
+        for path, digest in json.loads((chosen / "backup.json").read_text("utf8"))["files"].items():
+            if not (chosen / "files" / path).is_file() or sha((chosen / "files" / path).read_bytes()) != digest:
+                raise ToolError(f"{path} in {chosen} is missing or changed. Nothing was changed on the watch.")
+        return chosen
+
+    def restore_backup(self, backup):
+        """Puts the low-power face from a backup back, whoever made it."""
+        if (backup / "files/setting.bin").read_bytes()[TYPE] == PICTURES:  # OnePlus's own stand-in was active then
+            return self.restore()
+        return self.install_chip(backup / "files")
 
     def remember_installed(self, chip_folder, extra=None):
         store = self.folder / "installed.json"

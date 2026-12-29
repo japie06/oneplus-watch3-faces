@@ -47,6 +47,7 @@ goes wrong it puts OnePlus's file back. It never overwrites a file that is in no
 ```
 w3f restore                   OnePlus's own low-power face is active again after a restart
 w3f restore --remove-files    also deletes the files this tool put on the chip
+w3f restore --backup first    the low-power face you had before this tool changed anything
 ```
 
 After that, uninstall your face and Watch 3 Faces helper on the watch.

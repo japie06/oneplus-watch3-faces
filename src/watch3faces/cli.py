@@ -143,6 +143,12 @@ def install(args):
 
 def restore(args):
     found = connect(args, writes=True)
+    if args.backup:
+        chosen = found.find_backup(args.backup)
+        agree(args, f"This puts the low-power face from {chosen.name} back.")
+        show(found.restore_backup(chosen))
+        print("Done. Restart the watch, and choose the face that belongs to it.")
+        return
     agree(args, "This puts OnePlus's own low-power face back.")
     show(found.restore(args.remove_files))
     print("Done. Restart the watch. To remove the apps too: uninstall your face and Watch 3 Faces helper on the watch.")
@@ -184,8 +190,9 @@ def parser():
         command(function, text, face=True, uses_watch=True, writes=writes).add_argument(
             "--with-oneplus-files", action="store_true", help="also use letter files from the Distance Challenger app on your own watch")
     command(backup, "copy the chip's stand-in face to this computer (changes nothing)", uses_watch=True)
-    command(restore, "put OnePlus's low-power face back", uses_watch=True, writes=True).add_argument(
-        "--remove-files", action="store_true", help="also delete the files this tool put on the chip")
+    back = command(restore, "put OnePlus's low-power face back, or the one from a backup", uses_watch=True, writes=True).add_mutually_exclusive_group()
+    back.add_argument("--remove-files", action="store_true", help="also delete the files this tool put on the chip")
+    back.add_argument("--backup", metavar="NAME", help="put the face from this backup back: first, last, or the name of a backup")
     command(report, "show what to send in for a watch that is not tested yet (changes nothing)", uses_watch=True)
     return main_parser
 

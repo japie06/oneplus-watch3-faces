@@ -128,6 +128,27 @@ def test_unknown_files_are_not_overwritten(fake, tmp_path, capsys):
     assert main(["backup"]) == 0 and install(tmp_path) == 0
 
 
+@pytest.mark.parametrize("fault", ["", "damage=4", "refuse=2"])
+def test_face_from_before_this_tool_comes_back(fake, tmp_path, monkeypatch, fault):
+    """Someone already had their own face on the chip. They can always get exactly that one back."""
+    monkeypatch.setattr(watch, "TESTED", [{**watch.TESTED[0], "original_setting": watch.sha(ORIGINAL)}])
+    active = ORIGINAL[:0x35] + b"\x03" + ORIGINAL[0x36:]
+    mine = {"setting.bin": active, "aod/setting.bin": active, "script/main.js": b"my own face", "aod/script/main.js": b"my always-on",
+            "res/drawable/pic.bin": b"my pictures" * 999, "res/string/font_0.bin": b"letters", "script/js_asset.js": b"names"}
+    for name, data in mine.items():
+        (fake.chip / name).parent.mkdir(parents=True, exist_ok=True)
+        (fake.chip / name).write_bytes(data)
+    before = fake.files()
+    assert install(tmp_path) == 0 and fake.files() != before
+    if fault:
+        fake.fault(fault)
+        assert main(["restore", "--backup", "first", "--yes"]) == 1
+        assert fake.files()["setting.bin"] == ORIGINAL  # halfway: OnePlus's own, never a mix
+        fake.fault("")
+    assert main(["restore", "--backup", "first", "--yes"]) == 0
+    assert fake.files() == before
+
+
 @pytest.mark.parametrize("props, more, message", [
     ({"ro_build_display_id": "OPWWE251_11_A.999"}, [], "--untested"),
     ({"ro_build_characteristics": "phone"}, ["--untested"], "not a watch"),
