@@ -1,0 +1,21 @@
+# Never publish: keys, apps, watch files, logs
+*.jks
+*.keystore
+*.p12
+*.pem
+*.apk
+*.aab
+*.jar
+*.dex
+*.class
+*.bin
+*.log
+.env*
+backups/
+
+# Local work
+build/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/

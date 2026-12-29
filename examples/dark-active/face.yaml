@@ -1,0 +1,116 @@
+# Dark Active: a big clock with health data above and below it.
+name: Dark Active
+id: dark_active
+clock: 24
+
+fonts:
+  clock: {file: fonts/SofiaSans.ttf, weight: 800}
+  small: {file: fonts/Figtree.ttf, weight: 600}
+
+always_on:
+  recolor: {"#FFFFFF": "#C8C8C8"}   # white is softer in always-on
+
+items:
+  - weather:
+    x: 233
+    y: 66
+    icon_size: 72
+    gap: 11
+    font: clock
+    size: 74
+
+  - row:
+      - {icon: heart, color: "#B60F0F", gap: 8}
+      - value: heart_rate
+    x: 108
+    y: 130
+    font: small
+    size: 26
+    always_on: {outline: {width: 1.5, fill: 0.25}}
+
+  - row:
+      - {icon: steps, color: "#079323", gap: 8}
+      - value: steps
+    x: 233
+    y: 130
+    font: small
+    size: 26
+    always_on: {outline: {width: 1.5, fill: 0.25}}
+
+  - row:
+      - {icon: flame, color: "#3579C7", gap: 8}
+      - value: calories
+    x: 358
+    y: 130
+    font: small
+    size: 26
+    always_on: {outline: {width: 1.5, fill: 0.25}}
+
+  - time: hour
+    x: 96
+    y: 220
+    font: clock
+    size: 164
+    stretch: 0.88
+    cell: 62
+    always_on: {x: 158, outline: {width: 3, fill: 0.15}}
+
+  - time: minute
+    x: 246
+    y: 220
+    font: clock
+    size: 164
+    stretch: 0.88
+    cell: 62
+    always_on: {x: 308, outline: {width: 3, fill: 0.15}}
+
+  - time: second
+    x: 388
+    y: 235
+    font: clock
+    size: 112
+    stretch: 0.88
+    cell: 44
+    color: "#8C8C8C"
+
+  # the two colons are small squares
+  - {box: [15, 15], x: 171.5, y: 207.5, always_on: {x: 233.5}}
+  - {box: [15, 15], x: 171.5, y: 251.5, always_on: {x: 233.5}}
+  - {box: [11, 11], x: 331.5, y: 227.5, color: "#8C8C8C", always_on: hide}
+  - {box: [11, 11], x: 331.5, y: 257.5, color: "#8C8C8C", always_on: hide}
+
+  - row:
+      - {icon: sun, color: "#F5D403", gap: 8}
+      - value: uv
+    x: 108
+    y: 310
+    font: small
+    size: 26
+    always_on: {outline: {width: 1.5, fill: 0.25}}
+
+  - row:
+      - {icon: notification, gap: 8}
+      - value: notifications
+    x: 233
+    y: 310
+    font: small
+    size: 26
+    always_on: {outline: {width: 1.5, fill: 0.25}}
+
+  - row:
+      - {icon: battery, color: "#008FA8", gap: 8}
+      - value: battery
+    x: 358
+    y: 310
+    font: small
+    size: 26
+    always_on: {outline: {width: 1.5, fill: 0.25}}
+
+  - row:
+      - {value: weekday, color: "#8C8C8C", gap: 8}
+      - {value: day, gap: 8}
+      - {value: month, color: "#8C8C8C"}
+    x: 233
+    y: 374
+    font: clock
+    size: 62

@@ -1,0 +1,24 @@
+name: Result from another watch
+description: It works, or does not work, on your model or firmware
+body:
+  - type: markdown
+    attributes:
+      value: "Please leave out serial numbers, network addresses, pairing codes, and screenshots with health data."
+  - type: textarea
+    id: report
+    attributes: {label: Output of w3f report, render: text}
+    validations: {required: true}
+  - type: checkboxes
+    id: seen
+    attributes:
+      label: What did you see working?
+      options:
+        - label: Nothing installed, only the report
+        - label: w3f install finished
+        - label: The low-power face after the screen went off
+        - label: Always-on
+        - label: Still there after a restart
+        - label: w3f restore put OnePlus's face back
+  - type: textarea
+    id: more
+    attributes: {label: Anything else}

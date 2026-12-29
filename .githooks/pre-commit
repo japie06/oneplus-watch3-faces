@@ -1,0 +1,4 @@
+#!/bin/sh
+# Turn on once with: git config core.hooksPath .githooks
+if command -v python3 >/dev/null 2>&1 && python3 -c "" 2>/dev/null; then P=python3; else P=python; fi
+exec "$P" tools/check_public.py --staged

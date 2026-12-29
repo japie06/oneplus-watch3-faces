@@ -1,0 +1,18 @@
+name: Problem
+description: Something does not work
+body:
+  - type: markdown
+    attributes:
+      value: "Please leave out serial numbers, network addresses, pairing codes, and screenshots with health data."
+  - type: input
+    id: watch
+    attributes: {label: Model and firmware, placeholder: "OPWWE251, OPWWE251_11_A.165"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What did you do, and what happened?", description: Include the command and what it said.}
+    validations: {required: true}
+  - type: dropdown
+    id: state
+    attributes: {label: "Does the watch still work normally?", options: ["Yes", "Yes, after w3f restore", "No"]}
+    validations: {required: true}
