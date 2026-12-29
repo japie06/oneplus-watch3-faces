@@ -108,7 +108,7 @@ def build_app(project, out, sources=None):
                 apk.write(dex, "classes.dex")
         run([tools / exe("zipalign"), "-f", "4", work / "raw.apk", work / "aligned.apk"])
         out.parent.mkdir(parents=True, exist_ok=True)
-        run([java / exe("java"), "-jar", tools / "lib/apksigner.jar", "sign", "--ks", store, "--ks-pass", "env:W3F_SECRET", "--out", out, work / "aligned.apk"],
+        run([java / exe("java"), "-jar", tools / "lib/apksigner.jar", "sign", "--v4-signing-enabled", "false", "--ks", store, "--ks-pass", "env:W3F_SECRET", "--out", out, work / "aligned.apk"],
             env={**os.environ, "W3F_SECRET": secret})
     return out
 
