@@ -1,11 +1,10 @@
 # Watch faces for the low-power chip of the OnePlus Watch 3
 
-**Standard watch faces drain more battery.** With a face that OnePlus did not make, the watch keeps its main processor
-in charge of showing the time. OnePlus's own faces do better: the watch has a second, low-power chip that draws them while
-the main processor sleeps.
+I wanted my own watch face on my OnePlus Watch 3 without the battery drain. OnePlus's own faces run on a small low-power
+chip, so the main processor can sleep. Any other face keeps that processor awake, and that costs battery.
 
-**This project lets that low-power chip draw your own face too.** You describe the face once, in one file. The tool makes
-the low-power version and a matching Wear OS version, and puts both on your watch. No root, and no changes to the firmware.
+This tool puts your own face on the low-power chip. You describe it in a text file, and the tool turns that into a face for
+the chip and a matching Wear OS one, then installs both over adb. No root needed, and it doesn't touch the firmware.
 
 ![The two example faces, awake and always-on](docs/images/faces.png)
 
