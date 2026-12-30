@@ -2,7 +2,7 @@
 
 | Watch | Firmware | Result |
 |---|---|---|
-| OPWWE251 | OPWWE251_11_A.165 | The method works: a low-power face, the helper and the Wear OS face, made with the tools this project grew out of. **This version of the tools itself has not been run on a watch yet.** |
+| OPWWE251 | OPWWE251_11_A.165 | `w3f backup`, `w3f install` with the starter face, the helper, and going back with `w3f restore --backup first` work. **Not tried on a watch yet: `w3f restore` without `--backup`** (OnePlus's own face), and a watch that never had another low-power face on it. |
 
 On anything else, `w3f install` stops with a warning. `--untested` continues at your own risk. It still makes a backup, and
 stops when the files on the chip look different from what it knows.

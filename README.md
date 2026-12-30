@@ -13,8 +13,8 @@ the low-power version and a matching Wear OS version, and puts both on your watc
 > hidden part of the watch. It makes a backup, checks everything it writes and can put the original back, but nobody can
 > promise that nothing goes wrong.
 >
-> **Early version.** The method works on one watch: an OPWWE251 with firmware A.165. The tools in this version have been
-> tested with a pretend watch only, not on a real one yet. See [tested watches](docs/tested-watches.md).
+> **Early version.** Tested on one watch: an OPWWE251 with firmware A.165. Installing a face and putting the previous one
+> back worked there. Putting OnePlus's own face back has only been tested with a pretend watch. See [tested watches](docs/tested-watches.md).
 
 ## Make a face
 
