@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "src"))
 FACES = {"starter": ROOT / "src/watch3faces/starter", "dark-active": ROOT / "examples/dark-active"}
 
 
-@pytest.fixture(scope="session", params=list(FACES))
+@pytest.fixture(scope="module", params=list(FACES))  # not session: the browser must be closed before other tests start one
 def built(request, tmp_path_factory):
     """Each example face, with both versions built."""
     from watch3faces import chip, design, sprites, wear
